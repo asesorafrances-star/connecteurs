@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Connecteurs — DELF B2</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f4f0;
+      --text: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --border: rgba(0,0,0,0.12);
+      --border-md: rgba(0,0,0,0.22);
+      --info-bg: #e6f1fb;
+      --info-text: #0c447c;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1e1e1e;
+        --bg-secondary: #2a2a2a;
+        --text: #f0f0f0;
+        --text-secondary: #a0a0a0;
+        --border: rgba(255,255,255,0.12);
+        --border-md: rgba(255,255,255,0.22);
+        --info-bg: #0c2a45;
+        --info-text: #85b7eb;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      padding: 1.25rem 2rem;
+    }
+    header h1 { font-size: 20px; font-weight: 500; }
+    header p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+    .container { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* TABS */
+    .tabs { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+    .tab {
+      padding: 7px 18px; border-radius: 20px;
+      border: 0.5px solid var(--border-md);
+      background: transparent; color: var(--text-secondary);
+      cursor: pointer; font-size: 13px;
+      transition: all 0.15s; font-family: inherit;
+    }
+    .tab:hover { background: var(--bg-secondary); }
+    .tab.active { background: var(--info-bg); color: var(--info-text); border-color: transparent; font-weight: 500; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    h2 { font-size: 18px; font-weight: 500; margin-bottom: 1rem; }
+    h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.5rem; }
+
+    /* ===== RÉFÉRENCE ===== */
+    .intro-text { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .grid-ref {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .cat-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border-left: 3px solid transparent;
+    }
+    .cat-card.blue  { border-color: #378ADD; }
+    .cat-card.coral { border-color: #D85A30; }
+    .cat-card.teal  { border-color: #1D9E75; }
+    .cat-card.amber { border-color: #BA7517; }
+    .cat-card.purple{ border-color: #7F77DD; }
+    .cat-card.pink  { border-color: #D4537E; }
+    .cat-card.green { border-color: #639922; }
+
+    .cat-label {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .cat-card.blue   .cat-label { color: #0C447C; }
+    .cat-card.coral  .cat-label { color: #993C1D; }
+    .cat-card.teal   .cat-label { color: #0F6E56; }
+    .cat-card.amber  .cat-label { color: #854F0B; }
+    .cat-card.purple .cat-label { color: #3C3489; }
+    .cat-card.pink   .cat-label { color: #993556; }
+    .cat-card.green  .cat-label { color: #3B6D11; }
+
+    .cat-items { display: flex; flex-wrap: wrap; gap: 4px; }
+    .cat-items span {
+      display: inline-block;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .tip-box {
+      background: var(--bg-secondary);
+      border-left: 3px solid #7F77DD;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+    .tip-box strong { color: var(--text); }
+
+    /* ===== EXERCICE ===== */
+    .consigne-box {
+      background: var(--bg-secondary);
+      border-left: 3px solid #7F77DD;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+    .word-chip {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 13px;
+    }
+    .texte-box {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      font-size: 15px;
+      line-height: 2.2;
+    }
+    .blank-wrap { display: inline-block; margin: 0 4px; vertical-align: bottom; }
+    .blank-wrap select {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #378ADD;
+      color: var(--info-text);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      min-width: 130px;
+      padding: 0 4px 1px;
+      font-weight: 500;
+    }
+    .blank-wrap select.unset   { color: var(--text-secondary); }
+    .blank-wrap select.correct { color: #0F6E56; border-bottom-color: #1D9E75; }
+    .blank-wrap select.incorrect { color: #A32D2D; border-bottom-color: #E24B4A; }
+
+    /* ===== CLASSIFICATION ===== */
+    .pool-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .tokens-pool {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 14px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      min-height: 56px;
+      margin-bottom: 1.5rem;
+    }
+    .token {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 13px; font-weight: 500;
+      cursor: grab;
+      user-select: none;
+      border: 0.5px solid var(--border-md);
+      background: var(--bg);
+      color: var(--text);
+      transition: transform 0.1s;
+    }
+    .token:hover { transform: translateY(-1px); }
+    .token.dragging { opacity: 0.4; }
+    .token.correct-placed {
+      background: #EAF3DE; color: #3B6D11;
+      border-color: #639922; cursor: default;
+    }
+    .token.wrong-placed { background: #FCEBEB; color: #A32D2D; border-color: #E24B4A; }
+
+    .cat-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .zone {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 90px;
+      border: 1.5px dashed var(--border-md);
+      transition: background 0.15s;
+    }
+    .zone.drag-over { background: var(--info-bg); }
+    .zone-title {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .zone-tokens { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+
+    .zone-blue   { border-color: #85B7EB; } .zone-blue   .zone-title { color: #0C447C; }
+    .zone-coral  { border-color: #F0997B; } .zone-coral  .zone-title { color: #993C1D; }
+    .zone-teal   { border-color: #5DCAA5; } .zone-teal   .zone-title { color: #0F6E56; }
+    .zone-amber  { border-color: #EF9F27; } .zone-amber  .zone-title { color: #854F0B; }
+    .zone-purple { border-color: #AFA9EC; } .zone-purple .zone-title { color: #3C3489; }
+    .zone-pink   { border-color: #ED93B1; } .zone-pink   .zone-title { color: #993556; }
+    .zone-green  { border-color: #97C459; } .zone-green  .zone-title { color: #3B6D11; }
+
+    /* BOUTONS & SCORE */
+    .btn-row { display: flex; gap: 8px; margin-top: 1.25rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--info-bg); color: var(--info-text);
+      border: none; border-radius: var(--radius-md);
+      padding: 9px 22px; font-size: 14px;
+      cursor: pointer; font-weight: 500; font-family: inherit;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: transparent; color: var(--text-secondary);
+      border: 0.5px solid var(--border-md);
+      border-radius: var(--radius-md);
+      padding: 9px 22px; font-size: 14px;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    .score-bar {
+      height: 6px; border-radius: 3px;
+      background: var(--bg-secondary);
+      margin-top: 14px; overflow: hidden;
+    }
+    .score-fill {
+      height: 100%; border-radius: 3px;
+      background: #1D9E75; width: 0%;
+      transition: width 0.5s ease;
+    }
+    .result-msg { font-size: 14px; margin-top: 10px; min-height: 20px; color: var(--text-secondary); }
+    .result-msg.good { color: #0F6E56; font-weight: 500; }
+    .result-msg.bad  { color: #A32D2D; }
+
+    /* MOBILE */
+    @media (max-width: 500px) {
+      .container { padding: 1.25rem 1rem; }
+      .grid-ref, .cat-zones { grid-template-columns: 1fr; }
+      header { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Atelier Connecteurs — DELF B2</h1>
+  <p>Pratiquer l'utilisation des connecteurs logiques en contexte</p>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('ref', this)">📋 Référence</button>
+    <button class="tab" onclick="showPanel('exercice', this)">✏️ Exercice</button>
+    <button class="tab" onclick="showPanel('classif', this)">🗂️ Classification</button>
+  </div>
+
+  <!-- ========== RÉFÉRENCE ========== -->
+  <div id="ref" class="panel active">
+    <h2>Les connecteurs essentiels au niveau B2</h2>
+    <p class="intro-text">Au niveau B2, les connecteurs doivent être variés, précis et adaptés au registre écrit soutenu.</p>
+
+    <div class="grid-ref">
+
+      <div class="cat-card blue">
+        <div class="cat-label">Addition / Renforcement</div>
+        <div class="cat-items">
+          <span>de plus</span><span>en outre</span><span>par ailleurs</span>
+          <span>qui plus est</span><span>non seulement… mais aussi</span><span>voire</span>
+        </div>
+      </div>
+
+      <div class="cat-card coral">
+        <div class="cat-label">Opposition / Concession</div>
+        <div class="cat-items">
+          <span>cependant</span><span>néanmoins</span><span>toutefois</span><span>or</span>
+          <span>bien que + subj.</span><span>quoique + subj.</span><span>même si</span>
+          <span>certes… mais</span><span>il n'en demeure pas moins que</span>
+        </div>
+      </div>
+
+      <div class="cat-card teal">
+        <div class="cat-label">Cause</div>
+        <div class="cat-items">
+          <span>puisque</span><span>étant donné que</span><span>vu que</span>
+          <span>en raison de</span><span>faute de</span><span>grâce à</span><span>compte tenu de</span>
+        </div>
+      </div>
+
+      <div class="cat-card amber">
+        <div class="cat-label">Conséquence</div>
+        <div class="cat-items">
+          <span>ainsi</span><span>par conséquent</span><span>c'est pourquoi</span>
+          <span>de ce fait</span><span>si bien que</span><span>d'où</span><span>il en résulte que</span>
+        </div>
+      </div>
+
+      <div class="cat-card purple">
+        <div class="cat-label">But</div>
+        <div class="cat-items">
+          <span>afin de / que</span><span>dans le but de</span><span>en vue de</span>
+          <span>pour que + subj.</span><span>de peur que + subj.</span><span>de crainte que</span>
+        </div>
+      </div>
+
+      <div class="cat-card pink">
+        <div class="cat-label">Illustration / Exemplification</div>
+        <div class="cat-items">
+          <span>notamment</span><span>en particulier</span><span>à titre d'exemple</span>
+          <span>c'est le cas de</span><span>tel est le cas de</span>
+        </div>
+      </div>
+
+      <div class="cat-card green">
+        <div class="cat-label">Reformulation / Conclusion</div>
+        <div class="cat-items">
+          <span>en d'autres termes</span><span>autrement dit</span><span>en somme</span>
+          <span>en définitive</span><span>bref</span><span>tout compte fait</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <strong>Conseil :</strong> Évitez <em>mais</em>, <em>donc</em>, <em>car</em> seuls — ils sont trop simples pour le niveau B2.
+      Préférez leurs équivalents plus soutenus : <em>néanmoins, par conséquent, étant donné que</em>.
+    </div>
+  </div>
+
+  <!-- ========== EXERCICE ========== -->
+  <div id="exercice" class="panel">
+    <h2>Exercice : complétez le texte</h2>
+    <div class="consigne-box">
+      <strong>Consigne :</strong> Choisissez le connecteur approprié parmi la liste proposée pour chaque espace.
+      Attention au sens logique et au registre !
+    </div>
+    <div class="word-bank" id="wordBank"></div>
+    <div class="texte-box" id="texte"></div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="corriger()">Corriger</button>
+      <button class="btn-secondary" onclick="reinitialiser()">Réinitialiser</button>
+    </div>
+    <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+    <div class="result-msg" id="resultMsg"></div>
+  </div>
+
+  <!-- ========== CLASSIFICATION ========== -->
+  <div id="classif" class="panel">
+    <h2>Classez les connecteurs</h2>
+    <div class="consigne-box">
+      <strong>Consigne :</strong> Faites glisser chaque connecteur dans la bonne catégorie.
+      Si vous faites une erreur, le connecteur clignote en rouge — réessayez !
+    </div>
+    <p class="pool-label">Connecteurs à classer :</p>
+    <div class="tokens-pool" id="pool"></div>
+    <div class="cat-zones" id="zones"></div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="corrigerClassif()">Vérifier</button>
+      <button class="btn-secondary" onclick="resetClassif()">Réinitialiser</button>
+    </div>
+    <div class="result-msg" id="classifResult"></div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// EXERCICE
+// ============================================================
+const exerciceData = {
+  blanks: [
+    { id:0, answer:"Ainsi",       options:["Ainsi","Or","Bien que","Faute de"] },
+    { id:1, answer:"ainsi que",   options:["ainsi que","voire","bien que","cependant"] },
+    { id:2, answer:"Cependant",   options:["Cependant","Par conséquent","En raison de","Notamment"] },
+    { id:3, answer:"Or",          options:["Or","Grâce à","C'est pourquoi","En outre"] },
+    { id:4, answer:"afin de",     options:["afin de","par conséquent","certes","en particulier"] },
+    { id:5, answer:"Certes",      options:["Certes","Étant donné que","De plus","D'où"] },
+    { id:6, answer:"néanmoins",   options:["néanmoins","puisque","en vue de","voire"] },
+    { id:7, answer:"afin d'",     options:["afin d'","de ce fait","par ailleurs","compte tenu de"] }
+  ]
+};
+
+const positions = [
+  { type:"text",  text:"Le numérique a profondément transformé nos modes de travail. " },
+  { type:"blank", index:0 },
+  { type:"text",  text:", de nombreuses entreprises ont adopté le télétravail comme modèle permanent. Cette évolution présente des avantages indéniables : une plus grande autonomie pour les employés " },
+  { type:"blank", index:1 },
+  { type:"text",  text:" une réduction significative des temps de transport. " },
+  { type:"blank", index:2 },
+  { type:"text",  text:", certains travailleurs signalent un sentiment d'isolement croissant. " },
+  { type:"blank", index:3 },
+  { type:"text",  text:" les outils de communication en ligne se sont multipliés, la qualité des échanges humains semble, elle, s'être appauvrie. Les entreprises cherchent désormais des solutions hybrides " },
+  { type:"blank", index:4 },
+  { type:"text",  text:" préserver le lien social. " },
+  { type:"blank", index:5 },
+  { type:"text",  text:" certains experts restent sceptiques quant à l'efficacité de ces mesures, " },
+  { type:"blank", index:6 },
+  { type:"text",  text:" la majorité des salariés interrogés y voit une amélioration. Il est donc urgent d'agir " },
+  { type:"blank", index:7 },
+  { type:"text",  text:"éviter une fracture définitive entre collaborateurs." }
+];
+
+function buildTexte() {
+  const t = document.getElementById('texte');
+  t.innerHTML = '';
+  positions.forEach(pos => {
+    if (pos.type === 'text') {
+      t.appendChild(document.createTextNode(pos.text));
+    } else {
+      const b = exerciceData.blanks[pos.index];
+      const sel = document.createElement('select');
+      sel.dataset.index = pos.index;
+      sel.className = 'unset';
+      const def = document.createElement('option');
+      def.value = ''; def.textContent = '— choisir —';
+      sel.appendChild(def);
+      b.options.forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt; o.textContent = opt;
+        sel.appendChild(o);
+      });
+      sel.onchange = () => {
+        sel.className = 'unset';
+        document.getElementById('resultMsg').textContent = '';
+      };
+      const wrap = document.createElement('span');
+      wrap.className = 'blank-wrap';
+      wrap.appendChild(sel);
+      t.appendChild(wrap);
+    }
+  });
+}
+
+function buildWordBank() {
+  const bank = document.getElementById('wordBank');
+  bank.innerHTML = '';
+  const all = [...new Set(exerciceData.blanks.flatMap(b => b.options))].sort();
+  all.forEach(w => {
+    const s = document.createElement('span');
+    s.className = 'word-chip';
+    s.textContent = w;
+    bank.appendChild(s);
+  });
+}
+
+function corriger() {
+  let correct = 0;
+  exerciceData.blanks.forEach((b, i) => {
+    const sel = document.querySelector(`select[data-index="${i}"]`);
+    if (!sel) return;
+    if (sel.value === b.answer)      { sel.className = 'correct'; correct++; }
+    else if (sel.value === '')        { sel.className = 'unset'; }
+    else                              { sel.className = 'incorrect'; }
+  });
+  const total = exerciceData.blanks.length;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('scoreFill').style.width = pct + '%';
+  const msg = document.getElementById('resultMsg');
+  msg.textContent = correct + ' / ' + total + ' réponses correctes (' + pct + '%)';
+  msg.className = 'result-msg ' + (correct === total ? 'good' : correct >= total / 2 ? '' : 'bad');
+}
+
+function reinitialiser() {
+  document.querySelectorAll('#texte select').forEach(s => { s.value = ''; s.className = 'unset'; });
+  document.getElementById('scoreFill').style.width = '0%';
+  document.getElementById('resultMsg').textContent = '';
+}
+
+// ============================================================
+// CLASSIFICATION
+// ============================================================
+const categories = [
+  { id:'addition',      label:'Addition / Renforcement',    color:'zone-blue'   },
+  { id:'opposition',    label:'Opposition / Concession',    color:'zone-coral'  },
+  { id:'cause',         label:'Cause',                      color:'zone-teal'   },
+  { id:'consequence',   label:'Conséquence',                color:'zone-amber'  },
+  { id:'but',           label:'But',                        color:'zone-purple' },
+  { id:'illustration',  label:'Illustration',               color:'zone-pink'   },
+  { id:'reformulation', label:'Reformulation / Conclusion', color:'zone-green'  }
+];
+
+const tokensData = [
+  { text:'en outre',           cat:'addition'      },
+  { text:'par ailleurs',       cat:'addition'      },
+  { text:'qui plus est',       cat:'addition'      },
+  { text:'voire',              cat:'addition'      },
+  { text:'néanmoins',          cat:'opposition'    },
+  { text:'toutefois',          cat:'opposition'    },
+  { text:'certes… mais',       cat:'opposition'    },
+  { text:'bien que',           cat:'opposition'    },
+  { text:'or',                 cat:'opposition'    },
+  { text:'étant donné que',    cat:'cause'         },
+  { text:'faute de',           cat:'cause'         },
+  { text:'en raison de',       cat:'cause'         },
+  { text:'compte tenu de',     cat:'cause'         },
+  { text:'par conséquent',     cat:'consequence'   },
+  { text:'de ce fait',         cat:'consequence'   },
+  { text:'si bien que',        cat:'consequence'   },
+  { text:"d'où",               cat:'consequence'   },
+  { text:'afin de',            cat:'but'           },
+  { text:'en vue de',          cat:'but'           },
+  { text:'de peur que',        cat:'but'           },
+  { text:'dans le but de',     cat:'but'           },
+  { text:'notamment',          cat:'illustration'  },
+  { text:'en particulier',     cat:'illustration'  },
+  { text:"à titre d'exemple",  cat:'illustration'  },
+  { text:'en somme',           cat:'reformulation' },
+  { text:'en définitive',      cat:'reformulation' },
+  { text:'autrement dit',      cat:'reformulation' },
+  { text:'tout compte fait',   cat:'reformulation' }
+];
+
+let placed = {};
+let draggedToken = null;
+
+function buildClassif() {
+  placed = {};
+  const pool = document.getElementById('pool');
+  pool.innerHTML = '';
+  const shuffled = [...tokensData].sort(() => Math.random() - 0.5);
+  shuffled.forEach(tok => pool.appendChild(makeToken(tok.text)));
+
+  const zonesEl = document.getElementById('zones');
+  zonesEl.innerHTML = '';
+  categories.forEach(cat => {
+    const div = document.createElement('div');
+    div.className = 'zone ' + cat.color;
+    div.dataset.cat = cat.id;
+    div.innerHTML = `<div class="zone-title">${cat.label}</div><div class="zone-tokens" id="zone-${cat.id}"></div>`;
+    div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('drag-over'); });
+    div.addEventListener('dragleave', () => div.classList.remove('drag-over'));
+    div.addEventListener('drop', e => { e.preventDefault(); div.classList.remove('drag-over'); dropToken(cat.id); });
+    zonesEl.appendChild(div);
+  });
+}
+
+function makeToken(text) {
+  const el = document.createElement('span');
+  el.className = 'token';
+  el.textContent = text;
+  el.draggable = true;
+  el.dataset.text = text;
+  el.addEventListener('dragstart', () => { draggedToken = text; el.classList.add('dragging'); });
+  el.addEventListener('dragend', () => el.classList.remove('dragging'));
+  return el;
+}
+
+function dropToken(catId) {
+  if (!draggedToken) return;
+  const tok = tokensData.find(t => t.text === draggedToken);
+  if (!tok) return;
+
+  if (tok.cat === catId) {
+    removeFromDOM(draggedToken);
+    const zone = document.getElementById('zone-' + catId);
+    const el = makeToken(draggedToken);
+    el.classList.add('correct-placed');
+    el.draggable = false;
+    el.removeEventListener('dragstart', () => {});
+    zone.appendChild(el);
+    placed[draggedToken] = catId;
+    checkAllPlaced();
+  } else {
+    document.querySelectorAll('.token').forEach(el => {
+      if (el.dataset.text === draggedToken) {
+        el.classList.add('wrong-placed');
+        setTimeout(() => el.classList.remove('wrong-placed'), 800);
+      }
+    });
+  }
+  draggedToken = null;
+}
+
+function removeFromDOM(text) {
+  document.querySelectorAll('.token').forEach(el => {
+    if (el.dataset.text === text && !el.classList.contains('correct-placed')) el.remove();
+  });
+}
+
+function checkAllPlaced() {
+  const done = Object.keys(placed).length;
+  const total = tokensData.length;
+  const res = document.getElementById('classifResult');
+  if (done === total) {
+    res.textContent = '🎉 Excellent ! Tous les connecteurs sont correctement classés.';
+    res.className = 'result-msg good';
+  } else {
+    res.textContent = done + ' / ' + total + ' connecteurs placés.';
+    res.className = 'result-msg';
+  }
+}
+
+function corrigerClassif() {
+  const remaining = document.querySelectorAll('#pool .token').length;
+  const res = document.getElementById('classifResult');
+  if (remaining === 0) {
+    res.textContent = '🎉 Excellent ! Tous les connecteurs sont correctement classés.';
+    res.className = 'result-msg good';
+  } else {
+    res.textContent = 'Encore ' + remaining + ' connecteur(s) à placer dans les bonnes catégories !';
+    res.className = 'result-msg';
+  }
+}
+
+function resetClassif() {
+  document.getElementById('classifResult').textContent = '';
+  buildClassif();
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildTexte();
+buildWordBank();
+buildClassif();
+</script>
+</body>
+</html>
